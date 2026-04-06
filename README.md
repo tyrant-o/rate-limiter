@@ -1,52 +1,24 @@
-# Rate Limiter System (Java)
+# Rate Limiter (Java)
 
-This project implements a rate limiting system using a modular and extensible design. It simulates how real-world systems control the number of requests sent to a resource within a defined time window.
+A simple rate limiting system for controlling requests to external resources. Uses a pluggable design for different algorithms.
 
-The system uses a strategy-based design to allow flexible rate limiting algorithms.
+## How It Works
 
---- 
+- Client sends requests through a proxy.
+- Proxy checks rate limits before allowing access to the resource.
+- Supports multiple strategies like fixed and sliding windows.
+- Thread-safe and extensible.
 
-## Architecture Overview
+## Components
 
-The system follows a layered design:
+- **Main**: Runs a test with multiple requests.
+- **RemoteResourceProxy**: Checks limits and forwards requests.
+- **RateLimiter**: Core logic with strategies.
+- **Strategies**: FixedWindow and SlidingWindow for rate limiting.
 
-```
-Client (Main)
-   ↓
-Proxy (RemoteResourceProxy)
-   ↓
-RateLimiter (Core Logic)
-   ↓
-Strategy (WindowLimiterStrategy)
-```
+## Usage
 
----
-
-## Workflow
-Step-by-step execution flow:
-
-1. Client Request
-    - Main sends multiple requests via RemoteResourceProxy
-2. Proxy Interception
-    - RemoteResourceProxy intercepts all requests
-    - Acts as a gatekeeper before hitting the actual resource
-3. Rate Limiter Check
-    - Proxy delegates to RateLimiter
-    - RateLimiter decides whether to allow or reject
-4. Strategy Execution
-    - RateLimiter uses a strategy (via LimiterStrategy)
-    - Example: WindowLimiterStrategy
-5. Decision
-    - If allowed → request forwarded to RemoteResource
-    - If blocked → rejection response returned
-6. Response
-    - RemoteResourceResponse encapsulates result
-
----
-
-## Low-Level Design (UML)
-
-![Rate Limiter UML](https://lh3.googleusercontent.com/d/1D1VkbBfBlIzrg79kIrni7VZHtGSlb4OS)
+Configure limits and run Main.java to test.
 
 ---
 
